@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ën">
+    <head>
+        <meta charset="UTf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> myrasasugod </title>
+
+        <link rel="stylesheet" href="style.css">
+        </head>
+        <body>
+            <div class="app">
+                <header>
+                    <h1>KIKIBOO</h1>
+                    <p class="sub">..........</p>
+                    <button id="musicToggle" class="music-toggle" type="button" aria-pressed="false">♫ Play background music</button>
+                    <p id="musicStatus" class="music-status" role="status" aria-live="polite"></p>
+                    <audio id="backgroundMusic" src="romantic_song.mp3" autoplay loop preload="auto"></audio>
+                </header>
+
+                   
+
+                            <section class="feed-section">
+                                <h2>Chichiboo</h2>
+                                <div id="messagesFeed" class="messages-feed">
+                                    <div class="empty-feed">To my kikiboo, I couldn't ask for more, you're always enough and loved by me. I love whatever version you are, always remember that you're the best part of my life. I appreciate the little things u do for me, thank u for always reassuring and correcting me. You always make sure that I'm okay, u always made me feel loved even with my flaws. You always there, when i need someone to talk to. I hope u know how special you are and beautiful you are. I love you more than words, you are an unexpected person that came into my life, bring full of love and laughter. The more we getting to know each other, the more I love u harder. If ever you change your mind, just know that I'll wait for you until u come back. I'm always here to support u, and making sure our relationship is not like a cage. You have your own life to live, enjoy every moments. I don't want u to do things, because of me.  I promise to protect u, and making sure u have peace of mind. Loving u more, makes my life more easier. Thank you for staying and loving me every day, I appreciate how u make time for me.  I want you to know na never ko mag yearn ug ubang tao while loving you, you're more than enough, para magyearn pako nila. I love you too much, even if loving you meant putting you before myself. I love you palanggaaaaa🥹🩷</div>
+                                    </div>
+                                <figure class="featured-photo">
+                                    <img class="initial-message-image" src="message-photo.jpg" alt="Photo included with the love message">
+                                </figure>
+                            </section>
+
+                <section class="question-card" aria-label="Final question">
+                    <div class="question-heart" aria-hidden="true">♡</div>
+                    <div id="questionIntro">
+                        <h2>One last thing...</h2>
+                        <button id="continueBtn" class="continue-btn" type="button">Continue <span aria-hidden="true">♡</span></button>
+                    </div>
+                    <div id="questionStep" class="question-step" hidden>
+                        <h2>Can I keep you forever palangga?</h2>
+                        <p class="question-note">please nani</p>
+                        <div class="answer-choices" role="group" aria-label="Choose your answer">
+                            <button class="answer-choice yes-choice" type="button" data-answer="yes">Yesss</button>
+                            <button class="answer-choice no-choice" type="button" data-answer="no">No</button>
+                            <button class="answer-choice maybe-choice" type="button" data-answer="maybe">Maybe</button>
+                        </div>
+                        <p id="choiceMessage" class="choice-message" role="status" aria-live="polite"></p>
+                        <div id="yesReaction" class="yes-reaction" hidden>
+                            <div class="love-sticker" aria-hidden="true">
+                                <img class="sticker-face" src="yes-sticker.jpg" alt="Cute cat with flowers and hearts">
+                            </div>
+                            <p>ILOVEYOUUUUUUUUUKIKIBOOOO</p>
+                        </div>
+                        <div id="sadReaction" class="choice-reaction" aria-hidden="true" hidden>
+                            <img class="sticker-face sad-sticker" src="sad-sticker.jpg" alt="">
+                        </div>
+                        <div id="noReaction" class="choice-reaction" aria-hidden="true" hidden>
+                            <img class="sticker-face no-sticker" src="no-sticker.jpg" alt="">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+                            <script src="javascript"></script>
+                            <script>
+                                const continueBtn = document.getElementById('continueBtn');
+                                const questionIntro = document.getElementById('questionIntro');
+                                const questionStep = document.getElementById('questionStep');
+                                const choiceMessage = document.getElementById('choiceMessage');
+                                const yesReaction = document.getElementById('yesReaction');
+                                const sadReaction = document.getElementById('sadReaction');
+                                const noReaction = document.getElementById('noReaction');
+                                const musicToggle = document.getElementById('musicToggle');
+                                const backgroundMusic = document.getElementById('backgroundMusic');
+                                const musicStatus = document.getElementById('musicStatus');
+
+                                const startBackgroundMusic = () => {
+                                    backgroundMusic.play().catch((error) => {
+                                        console.error('Background music playback was blocked:', error);
+                                        musicStatus.textContent = 'Autoplay was blocked. Tap Play background music to start.';
+                                    });
+                                };
+
+                                musicToggle.addEventListener('click', async () => {
+                                    musicStatus.textContent = '';
+
+                                    if (backgroundMusic.paused) {
+                                        try {
+                                            await backgroundMusic.play();
+                                        } catch (error) {
+                                            console.error('Could not play background music:', error);
+                                            musicStatus.textContent = 'Music could not be played. Please try again.';
+                                        }
+                                    } else {
+                                        backgroundMusic.pause();
+                                    }
+                                });
+
+                                backgroundMusic.addEventListener('play', () => {
+                                    musicToggle.textContent = '♫ Pause music';
+                                    musicToggle.setAttribute('aria-pressed', 'true');
+                                });
+
+                                backgroundMusic.addEventListener('pause', () => {
+                                    musicToggle.textContent = '♫ Play background music';
+                                    musicToggle.setAttribute('aria-pressed', 'false');
+                                });
+
+                                startBackgroundMusic();
+
+                                continueBtn.addEventListener('click', () => {
+                                    questionIntro.hidden = true;
+                                    questionStep.hidden = false;
+                                    startBackgroundMusic();
+                                });
+
+                                document.querySelectorAll('.answer-choice').forEach((choice) => {
+                                    choice.addEventListener('click', () => {
+                                        if (choice.dataset.answer === 'yes') {
+                                            choiceMessage.textContent = 'Yieeeeksssssss kakiliggggg kaihion koooooo';
+                                            yesReaction.hidden = false;
+                                            sadReaction.hidden = true;
+                                            noReaction.hidden = true;
+                                        } else if (choice.dataset.answer === 'no') {
+                                            choiceMessage.textContent = 'Sure na jud ka ana langga?';
+                                            yesReaction.hidden = true;
+                                            sadReaction.hidden = true;
+                                            noReaction.hidden = false;
+                                        } else {
+                                            choiceMessage.textContent = 'Sure jud na??????';
+                                            yesReaction.hidden = true;
+                                            sadReaction.hidden = false;
+                                            noReaction.hidden = true;
+                                        }
+                                    });
+                                });
+                            </script>
+                        </body>
+                        </html>
+
+                            
